@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source ./mkfile.sh
+
 # Абсолютный путь
 if [[ ! -d "$1" ]]; then
     echo "Invalid path"
@@ -68,4 +70,3 @@ if [[ "$2" -gt "0" ]]; then
 fi
 
 cd $dir
-
