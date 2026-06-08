@@ -1,0 +1,30 @@
+mkFolders() {
+    local path=$1
+    local dirName=$2
+    local depth=$3
+    
+    freeSpace=$(df / -h | grep / | awk '{ print $2 }')
+    freeSpace=${freeSpace:0:-1}
+
+    if [[ $depth -gt $foldersCount || freeSpace -le 1 ]]; then
+        return
+    fi
+
+    local dirNameTmp=$dirName
+
+    for ((i = 0; i<$foldersCount; i++)); do
+        if [[ $depth -lt $foldersCount ]]; then
+            if [[ ! -d ${path}/${dirNameTmp}\_$datenow ]]; then
+                mkdir $path/$dirNameTmp\_$datenow
+                echo ${path}/${dirNameTmp}\_${datenow} >> log.log
+                
+            fi
+        fi
+        mkFile $path/$filename $extention $filesCount $fileSize
+        dirNameTmp+="$lastChar"
+    done
+
+    for f in $(find $path -maxdepth 1 -type d); do
+        mkFolders $f $dirName $((depth + 1)) 
+    done
+}
