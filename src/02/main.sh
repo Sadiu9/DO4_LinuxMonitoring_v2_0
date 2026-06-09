@@ -1,51 +1,33 @@
 #!/bin/bash
 
-source ./mkfile.sh
-
-# Абсолютный путь
-if [[ ! -d "$1" ]]; then
-    echo "Invalid path"
-    exit 1
-fi
-
-# Коллиество вложенных папок
-if [[ "$2" =~ [a-z] || "$2" -lt "0" ]]; then
-    echo "Invalid parameter"
-    exit 1
-fi
-
 #Список букв английского алфавита (не более 7)
-if [[ $3 =~ [0-9] ]]; then
+if [[ $`` =~ [0-9] ]]; then
     echo "Invalid parameter"
     exit 1
 fi
 
-if [[ ${#3} -gt 7 || ${#3} -lt 0 ]]; then
+if [[ ${#1} -gt 7 || ${#1} -lt 0 ]]; then
     echo "Invalid parameter"
     exit 1
 fi
 
-#Колличество файлов в каждой папке
-if [[ "$4" =~ [a-z] ]]; then
-    echo "Invalid parameter"
-    exit 1
-fi
+foldersLetters=$1
 
 #Список букв используемых в названии файла и расширений (не более 7 и не менее 3)
 # проверка на отсутствие чисел
-if [[ $5 =~ [0-9] ]]; then
+if [[ $2 =~ [0-9] ]]; then
     echo "Invalid parameter"
     exit 1
 fi
 
-filename=$(awk -F '\\.' '{print $1}' <<< "$5")
-extention=$(awk -F '\\.' '{print $2}' <<< "$5")
-
 #проверка на наличие точки
-if [[ ! "$5" =~ "." ]]; then
+if [[ ! "$2" =~ "." ]]; then
     echo "Invalid parameter"
     exit 1
 else
+
+filename=$(awk -F '\\.' '{print $1}' <<< "$2")
+extention=$(awk -F '\\.' '{print $2}' <<< "$2")
     
     if [[ ${#filename} -gt 7 ]]; then
         echo "Invalid filename"
@@ -54,19 +36,19 @@ else
     fi
 fi
 
-#Размер файлов в кб не болле 100
-if [[ "$6" =~ [a-z] ]]; then
+#Размер файлов в mb не болле 100
+if [[ "$3" =~ [a-z] ]]; then
     echo "Invalid parameter"
     exit 1
 fi
 
-if [[ "$6" -gt 100 || "$6" -lt 0 ]]; then
+fileSize=$3
+
+if [[ "$3" -gt 100 || "$3" -lt 0 ]]; then
     echo "Invalid parameter"
     exit 1
 fi
 
-if [[ "$2" -gt "0" ]]; then
+if [[ "$3" -gt "0" ]]; then
     source ./dir.sh
 fi
-
-cd $dir
