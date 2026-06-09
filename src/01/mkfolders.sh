@@ -16,7 +16,7 @@ mkFolders() {
         if [[ $depth -lt $foldersCount ]]; then
             if [[ ! -d ${path}/${dirNameTmp}\_$datenow ]]; then
                 mkdir $path/$dirNameTmp\_$datenow
-                echo ${path}/${dirNameTmp}\_${datenow} >> log.log
+                echo ${path}/${dirNameTmp}\_${datenow} $(date +%D) >> log.log
                 
             fi
         fi

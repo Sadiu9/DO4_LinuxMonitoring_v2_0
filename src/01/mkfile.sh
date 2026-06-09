@@ -16,7 +16,7 @@ mkFile() {
     for ((j = 0; j<cnt; j++)); do
         if [[ ! -f ${filename}\_${datenow}.${extention} ]]; then
             fallocate -l $size $filename\_$datenow.$extention
-            echo ${filename}_${datenow}.$extention >> log.log
+            echo ${filename}_${datenow}.$extention $(date +%D) ${size}>> log.log
         fi
         filename+=$lastCharFilename
     done

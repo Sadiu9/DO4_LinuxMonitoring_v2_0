@@ -8,4 +8,4 @@ done
 
 touch log.log
 
-mkFolders $dir $dirName -1 
+mkFolders $dir $dirName 0 
