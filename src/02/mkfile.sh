@@ -2,7 +2,7 @@ mkFile() {
     local filename=$1
     local extention=$2
     local cnt=$3
-    local size=${4}K
+    local size=${4}M
 
     local datenow=$(date "+%d%m%y")
     local lastCharFilename="${filename: -1}"

@@ -19,7 +19,7 @@ touch log.log
 
 freeSpace=0
 
-while [[ freeSpace -lt 1]]; do
+while [[ freeSpace -lt 1 ]]; do
     freeSpace=$(df / -h | grep / | awk '{ print $2 }')
     freeSpace=${freeSpace:0:-1}
     mkFolders $dir ${folders[$RANDOM % 19 +1]} 0
