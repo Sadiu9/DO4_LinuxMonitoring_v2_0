@@ -3,7 +3,7 @@ mkFolders() {
     local dirName=$2
     local depth=$3
     
-    freeSpace=$(df / -h | grep / | awk '{ print $2 }')
+    freeSpace=$(df / -h  --block-size=G| grep / | awk '{ print $2 }')
     freeSpace=${freeSpace:0:-1}
 
     if [[ $depth -gt $foldersCount || freeSpace -le 1 ]]; then
