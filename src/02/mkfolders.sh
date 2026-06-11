@@ -8,7 +8,7 @@ mkFolders() {
     local freeSpace=$(df / -h | grep / | awk '{ print $2 }')
     local freeSpace=${freeSpace:0:-1}
 
-    if [[ $depth -gt $foldersCount || freeSpace -le 1 ]]; then
+    if [[ $depth -gt $foldersCount || $(echo "$freeSpace > 1" | bc) -eq 1 ]]; then
         return
     fi
 

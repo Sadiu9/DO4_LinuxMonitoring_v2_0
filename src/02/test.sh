@@ -11,3 +11,8 @@ for path in /*; do
 done
 echo $folderNum
 echo ${folders[$RANDOM % 19 +1]}
+
+while [[ $(echo "$folderNum > 1" | bc) -eq 1 ]]; do 
+    echo $folderNum
+    folderNum=$((folderNum - 1))
+done
