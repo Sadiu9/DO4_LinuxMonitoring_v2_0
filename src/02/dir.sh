@@ -23,5 +23,5 @@ freeSpace=${freeSpace:0:-1}
 while [[ $(echo "$freeSpace > 1" | bc) -eq 1 ]]; do
     freeSpace=$(df / -h | grep / | awk '{ print $2 }')
     freeSpace=${freeSpace:0:-1}
-    mkFolders $dir ${folders[ $RANDOM % folderNume +1 ]} 0
+    mkFolders $dir ${folders[ $RANDOM % folderNum +1 ]} 0
 done
