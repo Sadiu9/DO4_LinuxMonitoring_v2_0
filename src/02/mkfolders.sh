@@ -9,7 +9,6 @@ mkFolders() {
     local freeSpace=$(df -h / --block-size=M | grep / | awk '{ print $4 }')
     local freeSpace=${freeSpace:0:-1}
     
-    echo $freeSpace
 
     if [[ $depth -gt $foldersCount ]]; then
         return
