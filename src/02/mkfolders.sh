@@ -6,7 +6,7 @@ mkFolders() {
     local filesCount=$(( RANDOM % 10 + 1 ))
     local foldersCount=$(( RANDOM % 10 + 1 ))
 
-    local freeSpace=$(df -h / --block-size=G | grep / | awk '{ print $2 }')
+    local freeSpace=$(df -h / --block-size=G | grep / | awk '{ print $4 }')
     local freeSpace=${freeSpace:0:-1}
     
     if [[ $depth -gt $foldersCount || $(echo "$freeSpace <= 1" | bc) -eq 1 ]]; then

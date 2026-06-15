@@ -17,11 +17,11 @@ done
 
 touch log.log
 
-freeSpace=$(df -h / --block-size=G | grep / | awk '{ print $2 }')
+freeSpace=$(df -h / --block-size=G | grep / | awk '{ print $4 }')
 freeSpace=${freeSpace:0:-1}
 
 while [[ $(echo "$freeSpace > 1" | bc) -eq 1 ]]; do
-    freeSpace=$(df / -h | grep / | awk '{ print $2 }')
+    freeSpace=$(df / -h | grep / | awk '{ print $4 }')
     freeSpace=${freeSpace:0:-1}
     random_index=$(( RANDOM % folderNum ))
     target_path="${folders[$random_index]}"
