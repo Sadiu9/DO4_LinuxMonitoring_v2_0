@@ -24,7 +24,7 @@ mkFile() {
                 echo "Time end: $timeEnd"
                 echo "Time start: $timeStart" >> log.log
                 echo "Time end: $timeEnd" >> log.log
-		echo "Work for $SECONDS sec" >> log.log
+		    echo "Work for $SECONDS sec" >> log.log
                 echo "Work for $SECONDS sec"
                 exit 1
             fi
