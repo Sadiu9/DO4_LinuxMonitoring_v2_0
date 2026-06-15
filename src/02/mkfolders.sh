@@ -23,11 +23,11 @@ mkFolders() {
                 
             fi
         fi
-        mkFile $path/$filename $extention $filesCount $fileSize
+        mkFile "$path" "$filename" "$extention" "$filesCount" "$fileSize"
         dirNameTmp+="$lastChar"
     done
 
-    for f in $(find $path -maxdepth 1 -type d); do
+    for f in $(find $path -mindepth 1 -type d); do
         mkFolders $f $dirName $((depth + 1)) 
     done
 }

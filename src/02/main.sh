@@ -4,8 +4,8 @@ source ./mkfolders.sh
 source ./mkfile.sh
 
 #Список букв английского алфавита (не более 7)
-if [[ $`` =~ [0-9] ]]; then
-    echo "Invalid parameter"
+if [[ $1 =~ [0-9] ]]; then
+    echo "Invalid parameter (digits not allowed)"
     exit 1
 fi
 
