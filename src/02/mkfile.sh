@@ -1,23 +1,26 @@
 mkFile() {
-    local filename=$1
-    local extention=$2
-    local cnt=$3
-    local size=${4}M
-
+    local dirPath=$1
+    local baseName=$2
+    local ext=$3
+    local cnt=$4
+    local sizeMb=$5
+    local size="${sizeMb}M"
     local datenow=$(date "+%d%m%y")
-    local lastCharFilename="${filename: -1}"
-    
-    local name=${filename##*/}
+    local lastChar="${baseName: -1}"
+    local name="$baseName"
+
     while [[ ${#name} -lt 4 ]]; do
-        filename+=$lastCharFilename
-        name+=$lastCharFilename
+        name+="$lastChar"
     done
 
-    for ((j = 0; j<cnt; j++)); do
-        if [[ ! -f ${filename}\_${datenow}.${extention} ]]; then
-            fallocate -l $size $filename\_$datenow.$extention
-            echo ${filename}_${datenow}.$extention $(date +%D) ${size}>> log.log
+    for ((j=0; j<cnt; j++)); do
+        local fullPath="${dirPath}/${name}_${datenow}.${ext}"
+
+        if [[ ! -f "$fullPath" ]]; then
+            fallocate -l "$size" "$fullPath" && \
+            echo "$fullPath $(date +%D) ${sizeMb}MB" >> log.log
         fi
-        filename+=$lastCharFilename
+        
+        name+="$lastChar"
     done
 }
