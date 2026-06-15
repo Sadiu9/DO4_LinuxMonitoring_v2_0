@@ -1,5 +1,7 @@
 #!/bin/bash
 
+SECONDS=0
+timeStart=$(date "+%H:%M:%S")
 source ./mkfolders.sh
 source ./mkfile.sh
 

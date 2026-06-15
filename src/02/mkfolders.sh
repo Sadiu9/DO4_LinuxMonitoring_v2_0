@@ -11,9 +11,15 @@ mkFolders() {
     
     echo $freeSpace
 
-    if [[ $depth -gt $foldersCount || $(echo "$freeSpace <= 1024" | bc) -eq 1 ]]; then
-        echo 123
-	exit 1
+    if [[ $depth -gt $foldersCount ]]; then
+        return
+    fi
+
+    if [[ $(echo "$freeSpace <= 1024" | bc) -eq 1 ]]; then
+        echo "Time start: $timeStart"
+        echo "Time end: $(date "+%H:%M:%S")"
+        echo "Work for $SECONDS sec"
+        exit 1
     fi
 
     local dirNameTmp=$dirName

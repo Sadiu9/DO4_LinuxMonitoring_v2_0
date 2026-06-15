@@ -17,10 +17,13 @@ mkFile() {
         local fullPath="${dirPath}/${name}_${datenow}.${ext}"
 
         if [[ ! -f "$fullPath" ]]; then
-	    local freeSpace=$(df -h / --block-size=G | grep / | awk '{ print $4 }')
-            local freeSpace=${freeSpace:0:-1}
-	    if [[ $(echo "$freeSpace <= 1" | bc) -eq 1 ]]; then
-		exit 1
+	    local freeSpace=$(df -h / --block-size=M | grep / | awk '{ print $4 }')
+        local freeSpace=${freeSpace:0:-1}
+            if [[ $(echo "$freeSpace <= 1024" | bc) -eq 1 ]]; then
+                echo "Time start: $timeStart"
+                echo "Time end: $(date "+%H:%M:%S")"
+                echo "Work for $SECONDS sec"
+                exit 1
             fi
             fallocate -l "$size" "$fullPath" && \
             echo "$fullPath $(date +%D) ${sizeMb}MB" >> log.log
