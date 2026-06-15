@@ -16,8 +16,11 @@ mkFolders() {
     fi
 
     if [[ $(echo "$freeSpace <= 1024" | bc) -eq 1 ]]; then
+        local timeEnd=$(date "+%H:%M:%S")
         echo "Time start: $timeStart"
-        echo "Time end: $(date "+%H:%M:%S")"
+        echo "Time end: $timeEnd"
+        echo "Time start: $timeStart" >> log.log
+        echo "Time end: $timeEnd" >> log.log
         echo "Work for $SECONDS sec"
         exit 1
     fi
