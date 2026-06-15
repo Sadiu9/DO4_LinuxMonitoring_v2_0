@@ -6,8 +6,7 @@ mkFolders() {
     local filesCount=$(( RANDOM % 10 + 1 ))
     local foldersCount=$(( RANDOM % 10 + 1 ))
 
-    local freeSpace=$(df -h / --block-size=M | grep / | awk '{ print $4 }')
-    local freeSpace=${freeSpace:0:-1}
+    local freeSpace=$(df -h / --block-size=1M | grep / | awk '{ print $4 }')
     
 
     if [[ $depth -gt $foldersCount ]]; then
@@ -21,6 +20,7 @@ mkFolders() {
         echo "Time start: $timeStart" >> log.log
         echo "Time end: $timeEnd" >> log.log
         echo "Work for $SECONDS sec"
+	echo "Work for $SECONDS sec">>log.log
         exit 1
     fi
 

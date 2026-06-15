@@ -17,14 +17,14 @@ mkFile() {
         local fullPath="${dirPath}/${name}_${datenow}.${ext}"
 
         if [[ ! -f "$fullPath" ]]; then
-	    local freeSpace=$(df -h / --block-size=M | grep / | awk '{ print $4 }')
-        local freeSpace=${freeSpace:0:-1}
+	    local freeSpace=$(df -h / --block-size=1M | grep / | awk '{ print $4 }')
             if [[ $(echo "$freeSpace <= 1024" | bc) -eq 1 ]]; then
                 local timeEnd=$(date "+%H:%M:%S")
                 echo "Time start: $timeStart"
                 echo "Time end: $timeEnd"
                 echo "Time start: $timeStart" >> log.log
                 echo "Time end: $timeEnd" >> log.log
+		echo "Work for $SECONDS sec" >> log.log
                 echo "Work for $SECONDS sec"
                 exit 1
             fi
