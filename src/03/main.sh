@@ -13,10 +13,10 @@ case "$1" in
         delelteFromLog
     ;;
     2)
-
+        deleteByDate.sh
     ;;
     3)
-
+        
     ;;
     *)
         echo "Invalid parameter"
