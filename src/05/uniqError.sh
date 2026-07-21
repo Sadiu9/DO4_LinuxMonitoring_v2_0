@@ -1,3 +1,3 @@
 uniqError() {
-    awk '$9 ~ /^[45]/ && !seen[$0]++' $filename
+    awk '$9 ~ /^[45]/ && !seen[$1]++' $filename
 }
