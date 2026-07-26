@@ -19,3 +19,6 @@
 ## Откроем goaccess dashboard в браузере
 
 - С помощью комманды `goaccess log1.txt -o report.html --log-format=COMBINED` создадим html файл с веб интерфейсом 
+
+- Открываем report.html в веб-браузере 
+![alt text](image-2.png)
