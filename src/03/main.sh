@@ -2,7 +2,7 @@
 
 source ./deleteFromLog.sh
 source ./deleteByMask.sh
-source ./deleteFromLog.sh
+source ./deleteByDate.sh
 
 #Проверка параметра
 if [[ "$1" =~ [a-z] ]]; then
