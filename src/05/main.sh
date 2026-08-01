@@ -10,6 +10,7 @@ if [[ "$1" =~ [a-z] ]]; then
     exit 1
 fi
 
+#Поменять параметр
 filename="log5.txt"
 
 case $1 in
