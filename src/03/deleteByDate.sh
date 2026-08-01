@@ -1,4 +1,4 @@
-deleteByDate.sh() {
+deleteByDate() {
     echo "Print date in format YYYYY-MM-DD: "; 
     read date
     echo "Print time in format HH:MM:SS " 
