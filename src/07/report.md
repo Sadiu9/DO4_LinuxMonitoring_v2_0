@@ -29,3 +29,6 @@
 ![alt text](image-3.png)
 
 ## Установка Grafana
+- Скачать .deb файл с гитхаба
+- Установить с помощью dpkg -i
+- Запустить grafana-server daemon
